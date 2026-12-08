@@ -114,6 +114,18 @@
     {"id": "OUTLANDER_MILEAGE_BEFORE_SERVICING",       "path": "Trips", "fmt": {           "len": 8, "max": 25500, "mul": 100, "unit": "kilometers" }, "name": "Mileage before servicing"},
     {"id": "OUTLANDER_PERIOD_BEFORE_SERVICING_MONTHS", "path": "Trips", "fmt": {"bix": 32, "len": 8, "max": 255,               "unit": "scalar"     }, "name": "Months before servicing"}
   ]},
+{ "hdr": "743", "rax": "763", "fcm1": true, "dbg": true, "cmd": {"22": "0E00"}, "freq": 0.25,
+  "signals": [
+    {"id": "OUTLANDER_SPD_OUTPUT", "path": "Movement", "fmt": { "len": 16, "max": 655, "div": 100, "unit": "kilometersPerHour" }, "name": "Speed output"}
+  ]},
+{ "hdr": "743", "rax": "763", "fcm1": true, "dbg": true, "cmd": {"22": "0E01"}, "freq": 30,
+  "signals": [
+    {"id": "OUTLANDER_ODO_743", "path": "Trips", "fmt": { "len": 24, "max": 16777215, "unit": "kilometers" }, "name": "Odometer"}
+  ]},
+{ "hdr": "743", "rax": "763", "fcm1": true, "dbg": true, "cmd": {"22": "0E03"}, "freq": 1,
+  "signals": [
+    {"id": "OUTLANDER_FUEL_METER", "path": "Fuel", "fmt": { "len": 8, "max": 204, "mul": 4, "div": 5, "unit": "liters" }, "name": "Fuel meter"}
+  ]},
 { "hdr": "743", "rax": "763", "fcm1": true, "cmd": {"22": "0E25"}, "freq": 15, "filter": { "from": 2021 }, "dbgfilter": { "to": 2023, "from": 2025 },
   "signals": [
     {"id": "OUTLANDER_BCM_TP_FR", "path": "Tires", "fmt": { "len": 8, "max": 63.75, "div": 4, "nullmin": 0, "unit": "psi" }, "name": "Front right tire pressure", "suggestedMetric": "frontRightTirePressure"}
@@ -129,6 +141,10 @@
 { "hdr": "743", "rax": "763", "fcm1": true, "cmd": {"22": "0E28"}, "freq": 15, "filter": { "from": 2021 }, "dbgfilter": { "to": 2023, "from": 2025 },
   "signals": [
     {"id": "OUTLANDER_BCM_TP_RL", "path": "Tires", "fmt": { "len": 8, "max": 63.75, "div": 4, "nullmin": 0, "unit": "psi" }, "name": "Rear left tire pressure", "suggestedMetric": "rearLeftTirePressure"}
+  ]},
+{ "hdr": "743", "rax": "763", "fcm1": true, "dbg": true, "cmd": {"22": "F40D"}, "freq": 0.25,
+  "signals": [
+    {"id": "OUTLANDER_SPD_METER", "path": "Movement", "fmt": { "len": 16, "max": 6553, "div": 10, "unit": "kilometersPerHour" }, "name": "Speed meter"}
   ]},
 { "hdr": "773", "rax": "774", "fcm1": true, "din": "92", "dbg": true, "cmd": {"21": "A1"}, "freq": 15, "filter": { "to": 2021 },
   "signals": [
@@ -359,6 +375,57 @@
   "signals": [
     {"id": "OUTLANDER_DPF_CHARGE", "path": "Engine", "fmt": { "len": 8, "max": 100.011, "mul": 0.3922, "unit": "percent" }, "name": "Particulate filter load"}
   ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"21": "09"}, "freq": 1,
+  "signals": [
+    {"id": "OUTLANDER_APS_CLOSED_LEARN", "path": "Engine", "fmt": { "len": 16, "max": 47.49, "min": -2.5, "mul": 0.0007629394, "add": -2.5, "unit": "volts" }, "name": "Accelerator pedal closed position learning, main"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"21": "11"}, "freq": 30,
+  "signals": [
+    {"id": "OUTLANDER_DPF_SOOT_1",            "path": "Trips",  "fmt": {"bix": 8,  "len": 8, "max": 2550,  "mul": 10,            "unit": "kilometers" }, "name": "Diesel particulate filter soot accumulation for distance 1"},
+    {"id": "OUTLANDER_DPF_SOOT_SUM",          "path": "Engine", "fmt": {"bix": 16, "len": 8, "max": 12.75,            "div": 20, "unit": "scalar"     }, "name": "Diesel particulate filter soot load, summation method"},
+    {"id": "OUTLANDER_DPF_SOOT_P_METHOD_G_L", "path": "Engine", "fmt": {"bix": 24, "len": 8, "max": 12.75,            "div": 20, "unit": "scalar"     }, "name": "Diesel particulate filter soot pressure method, g/l"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"21": "15"}, "freq": 30,
+  "signals": [
+    {"id": "OUTLANDER_DPF_ODO",     "path": "Trips",  "fmt": {           "len": 24, "max": 16777215,                                                       "unit": "kilometers" }, "name": "Diesel particulate filter odometer"},
+    {"id": "OUTLANDER_DPF_SOOT",    "path": "Engine", "fmt": {"bix": 24, "len": 8,  "max": 255,                                                            "unit": "unknown"    }, "name": "Diesel particulate filter soot"},
+    {"id": "OUTLANDER_DPF_MAX_T_1", "path": "Engine", "fmt": {"bix": 32, "len": 8,  "max": 2150,     "min": -400, "mul": 10, "add": -400, "nullmin": -400, "unit": "celsius"    }, "name": "Diesel particulate filter, maximum temperature 1"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"21": "28"}, "freq": 5,
+  "signals": [
+    {"id": "OUTLANDER_DPF_MAX_T_PREVIOUS", "path": "Engine", "fmt": {"bix": 16, "len": 8, "max": 2150, "min": -400, "mul": 10, "add": -400, "unit": "celsius" }, "name": "Diesel particulate filter, maximum temperature, previous"},
+    {"id": "OUTLANDER_DPF_MAX_T_3",        "path": "Engine", "fmt": {"bix": 24, "len": 8, "max": 2150, "min": -400, "mul": 10, "add": -400, "unit": "celsius" }, "name": "Diesel particulate filter, maximum temperature 3"},
+    {"id": "OUTLANDER_DPF_MAX_T_4",        "path": "Engine", "fmt": {"bix": 32, "len": 8, "max": 2150, "min": -400, "mul": 10, "add": -400, "unit": "celsius" }, "name": "Diesel particulate filter, maximum temperature 4"},
+    {"id": "OUTLANDER_DPF_MAX_T_5",        "path": "Engine", "fmt": {"bix": 40, "len": 8, "max": 2150, "min": -400, "mul": 10, "add": -400, "unit": "celsius" }, "name": "Diesel particulate filter, maximum temperature 5"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"21": "42"}, "freq": 1,
+  "signals": [
+    {"id": "OUTLANDER_SMALL_INJ_LEARN", "path": "Engine", "fmt": {"bix": 32, "len": 8, "max": 256, "add": 1, "unit": "scalar" }, "name": "Small injection quantity learning"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"21": "43"}, "freq": 1,
+  "signals": [
+    {"id": "OUTLANDER_O_E_P_C_O_O_P_1", "path": "Engine", "fmt": {           "len": 8, "max": 25.5, "div": 10, "unit": "unknown" }, "name": "Fuel injection volume control, cylinder 1"},
+    {"id": "OUTLANDER_O_E_P_C_O_O_P_2", "path": "Engine", "fmt": {"bix": 8,  "len": 8, "max": 25.5, "div": 10, "unit": "unknown" }, "name": "Fuel injection volume control, cylinder 2"},
+    {"id": "OUTLANDER_O_E_P_C_O_O_P_3", "path": "Engine", "fmt": {"bix": 16, "len": 8, "max": 25.5, "div": 10, "unit": "unknown" }, "name": "Fuel injection volume control, cylinder 3"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"21": "46"}, "freq": 5,
+  "signals": [
+    {"id": "OUTLANDER_BAT_T", "path": "Battery", "fmt": {"bix": 16, "len": 8, "max": 215, "min": -40, "add": -40, "unit": "celsius" }, "name": "Battery temperature"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"21": "4A"}, "freq": 1,
+  "signals": [
+    {"id": "OUTLANDER_CYCLE_CONS", "path": "Engine", "fmt": { "len": 8, "max": 127, "div": 2, "unit": "unknown" }, "name": "Cycle consumption"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"21": "4B"}, "freq": 1,
+  "signals": [
+    {"id": "OUTLANDER_OE_PE_P_C", "path": "Engine", "fmt": {          "len": 8, "max": 127,  "min": -128,            "add": -128, "unit": "scalar"       }, "name": "Main injection timing"},
+    {"id": "OUTLANDER_EP_P_C_O",  "path": "Engine", "fmt": {"bix": 8, "len": 8, "max": 25.5,              "div": 10,              "unit": "milliseconds" }, "name": "Fuel injection interval"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"21": "5B"}, "freq": 5,
+  "signals": [
+    {"id": "OUTLANDER_EXH_GAS_T_AFTER_DPF", "path": "Engine", "fmt": {"bix": 16, "len": 8, "max": 1075, "min": -200, "mul": 5,  "add": -200, "unit": "celsius" }, "name": "Exhaust gas temperature after DPF"},
+    {"id": "OUTLANDER_DPF_MAX_T_2",         "path": "Engine", "fmt": {"bix": 24, "len": 8, "max": 2150, "min": -400, "mul": 10, "add": -400, "unit": "celsius" }, "name": "Diesel particulate filter, maximum temperature 2"}
+  ]},
 { "hdr": "7E1", "cmd": {"21": "01"}, "freq": 1, "filter": { "to": 2021 }, "dbgfilter": { "to": 2010, "from": 2012 },
   "signals": [
     {"id": "OUTLANDER_PRIMARY_PRES_7E1_01", "path": "Transmission", "fmt": {"bix": 24, "len": 8, "max": 254, "min": -85.26, "mul": 1.332854, "add": -85.26, "unit": "psi" }, "name": "Primary pressure"}
@@ -483,6 +550,14 @@
 { "hdr": "DA15", "rax": "15", "cmd": {"22": "121F"}, "freq": 5, "filter": { "from": 2021 }, "dbgfilter": { "to": 2023, "from": 2025 },
   "signals": [
     {"id": "OUTLANDER_ECM_ROLLOVER_V", "path": "Engine", "fmt": { "len": 16, "max": 327.675, "div": 200, "unit": "volts" }, "name": "Roll-over sensor voltage"}
+  ]},
+{ "hdr": "DA15", "rax": "15", "dbg": true, "cmd": {"22": "4000"}, "freq": 5,
+  "signals": [
+    {"id": "OUTLANDER_ENG_CTRL_MODULE_V", "path": "Battery", "fmt": { "len": 8, "max": 18.66, "mul": 183, "div": 2500, "unit": "volts" }, "name": "Engine control module voltage"}
+  ]},
+{ "hdr": "DA15", "rax": "15", "dbg": true, "cmd": {"22": "4002"}, "freq": 0.25,
+  "signals": [
+    {"id": "OUTLANDER_RPM", "path": "Movement", "fmt": { "len": 8, "max": 6375, "mul": 25, "unit": "rpm" }, "name": "Engine speed"}
   ]},
 { "hdr": "DA18", "rax": "18", "cmd": {"22": "1105"}, "freq": 5, "filter": { "from": 2021 }, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
